@@ -1,0 +1,757 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.08 0.02 280);
+  --foreground: oklch(0.95 0.02 280);
+  --card: oklch(0.12 0.03 280);
+  --card-foreground: oklch(0.95 0.02 280);
+  --popover: oklch(0.12 0.03 280);
+  --popover-foreground: oklch(0.95 0.02 280);
+  --primary: oklch(0.7 0.25 280);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.18 0.04 280);
+  --secondary-foreground: oklch(0.9 0.02 280);
+  --muted: oklch(0.18 0.03 280);
+  --muted-foreground: oklch(0.65 0.05 280);
+  --accent: oklch(0.55 0.25 300);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.25 0.06 280);
+  --input: oklch(0.2 0.04 280);
+  --ring: oklch(0.7 0.25 280);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.1 0.02 280);
+  --sidebar-foreground: oklch(0.95 0.02 280);
+  --sidebar-primary: oklch(0.7 0.25 280);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.18 0.04 280);
+  --sidebar-accent-foreground: oklch(0.95 0.02 280);
+  --sidebar-border: oklch(0.25 0.06 280);
+  --sidebar-ring: oklch(0.7 0.25 280);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom anime-themed scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 5, 30, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #6d28d9);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+}
+
+/* Anime glow effects */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shadow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(124, 58, 237, 0.6), 0 0 60px rgba(139, 92, 246, 0.3); }
+}
+
+@keyframes energy-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes rune-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aura-breathe {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes electric-slash {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes impact-ring {
+  0% { transform: scale(0.3); opacity: 1; border-width: 4px; }
+  100% { transform: scale(2.5); opacity: 0; border-width: 0px; }
+}
+
+@keyframes power-up {
+  0% { filter: brightness(1) drop-shadow(0 0 0px transparent); }
+  50% { filter: brightness(1.3) drop-shadow(0 0 20px rgba(249, 115, 22, 0.6)); }
+  100% { filter: brightness(1) drop-shadow(0 0 0px transparent); }
+}
+
+@keyframes speed-lines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-shadow-pulse {
+  animation: shadow-pulse 3s ease-in-out infinite;
+}
+
+.animate-energy-line {
+  animation: energy-line 2s linear infinite;
+}
+
+.animate-rune-spin {
+  animation: rune-spin 20s linear infinite;
+}
+
+.animate-aura-breathe {
+  animation: aura-breathe 4s ease-in-out infinite;
+}
+
+.animate-electric-slash {
+  animation: electric-slash 1.2s ease-out forwards;
+}
+
+.animate-impact-ring {
+  animation: impact-ring 1.5s ease-out infinite;
+}
+
+.animate-power-up {
+  animation: power-up 3s ease-in-out infinite;
+}
+
+/* Particle effect background */
+.particle-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.particle-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(167, 139, 250, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Dialogue box styling */
+.anime-dialogue {
+  position: relative;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(30, 15, 60, 0.8));
+  border-left: 3px solid #7c3aed;
+  padding: 1rem 1.5rem;
+  font-style: italic;
+}
+
+.anime-dialogue::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-size: 3rem;
+  color: #7c3aed;
+  opacity: 0.5;
+  font-family: serif;
+  line-height: 1;
+}
+
+/* Section divider with anime style */
+.anime-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7c3aed, #a78bfa, #7c3aed, transparent);
+  position: relative;
+}
+
+.anime-divider::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #a78bfa;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #7c3aed, 0 0 20px rgba(124, 58, 237, 0.5);
+}
+
+/* Skill bar animation */
+.skill-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: energy-line 3s linear infinite;
+}
+
+/* Card hover effect */
+.anime-card {
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.anime-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.anime-card:hover::before {
+  left: 100%;
+}
+
+/* Naruto-style spiral pattern */
+.spiral-pattern {
+  background-image: 
+    radial-gradient(circle at 30% 70%, rgba(249, 115, 22, 0.1) 0%, transparent 30%),
+    radial-gradient(circle at 70% 30%, rgba(124, 58, 237, 0.1) 0%, transparent 30%);
+}
+
+/* Text gradient for headings - enhanced with glow */
+.text-gradient-ice {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-shadow {
+  background: linear-gradient(135deg, #6d28d9, #1e1b4b, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 3D Lookism character card - Super Enhanced */
+.lookism-char-card {
+  position: relative;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.lookism-char-card .card-face {
+  position: relative;
+  transition: transform 0.15s ease-out, box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: border-pulse 4s ease-in-out infinite;
+}
+
+.lookism-char-card:hover .card-face {
+  box-shadow: 
+    -25px 35px 70px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(124, 58, 237, 0.5),
+    0 0 140px rgba(124, 58, 237, 0.25),
+    0 0 220px rgba(124, 58, 237, 0.12),
+    inset 0 0 60px rgba(124, 58, 237, 0.15);
+}
+
+/* Card holographic rainbow shine effect on hover - Enhanced */
+.lookism-char-card .card-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 0%,
+    rgba(255, 0, 0, 0.05) 18%,
+    rgba(255, 255, 0, 0.06) 28%,
+    rgba(0, 255, 0, 0.06) 33%,
+    rgba(255, 255, 255, 0.2) 38%,
+    rgba(0, 200, 255, 0.07) 43%,
+    rgba(100, 0, 255, 0.06) 48%,
+    transparent 53%,
+    transparent 100%
+  );
+  background-size: 300% 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+.lookism-char-card:hover .card-face::after {
+  opacity: 1;
+  animation: holo-rainbow 2.5s ease-in-out infinite;
+}
+
+@keyframes holo-rainbow {
+  0% { background-position: -300% 0; }
+  100% { background-position: 300% 0; }
+}
+
+/* Speed line background for hero - optimized with will-change */
+.speed-lines-bg {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 49%,
+    rgba(255, 255, 255, 0.02) 49%,
+    rgba(255, 255, 255, 0.02) 51%,
+    transparent 51%
+  );
+  background-size: 100% 100px;
+  animation: speed-lines 4s linear infinite;
+  will-change: background-position;
+}
+
+/* 3D depth layer for hero */
+.hero-3d-depth {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+.hero-3d-depth > * {
+  transform: translateZ(0);
+}
+
+/* Character aura glow - Enhanced with breathing animation */
+.char-aura-red {
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.4), 0 0 60px rgba(239, 68, 68, 0.2);
+  animation: aura-red-breathe 4s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+@keyframes aura-red-breathe {
+  0%, 100% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.4), 0 0 60px rgba(239, 68, 68, 0.2); }
+  50% { box-shadow: 0 0 45px rgba(239, 68, 68, 0.6), 0 0 90px rgba(239, 68, 68, 0.3); }
+}
+
+.char-aura-gold {
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 60px rgba(245, 158, 11, 0.2);
+  animation: aura-gold-breathe 4s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+@keyframes aura-gold-breathe {
+  0%, 100% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 60px rgba(245, 158, 11, 0.2); }
+  50% { box-shadow: 0 0 45px rgba(245, 158, 11, 0.6), 0 0 90px rgba(245, 158, 11, 0.3); }
+}
+
+.char-aura-blue {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.4), 0 0 60px rgba(59, 130, 246, 0.2);
+  animation: aura-blue-breathe 4s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+@keyframes aura-blue-breathe {
+  0%, 100% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.4), 0 0 60px rgba(59, 130, 246, 0.2); }
+  50% { box-shadow: 0 0 45px rgba(59, 130, 246, 0.6), 0 0 90px rgba(59, 130, 246, 0.3); }
+}
+
+.char-aura-purple {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.4), 0 0 60px rgba(124, 58, 237, 0.2);
+  animation: aura-purple-breathe 4s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+@keyframes aura-purple-breathe {
+  0%, 100% { box-shadow: 0 0 30px rgba(124, 58, 237, 0.4), 0 0 60px rgba(124, 58, 237, 0.2); }
+  50% { box-shadow: 0 0 45px rgba(124, 58, 237, 0.6), 0 0 90px rgba(124, 58, 237, 0.3); }
+}
+
+/* Impact flash overlay */
+.impact-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  animation: impact-flash-anim 3s ease-in-out infinite;
+}
+
+@keyframes impact-flash-anim {
+  0%, 90%, 100% { opacity: 0; }
+  95% { opacity: 0.3; }
+}
+
+/* Parallax floating character */
+.parallax-float {
+  transition: transform 0.3s ease-out;
+}
+
+/* Character image reveal shimmer - enhanced */
+@keyframes image-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.char-image-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.char-image-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.05) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: image-shimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* 3D Image depth effect - floats above card on hover */
+.char-img-3d {
+  transform: translateZ(0);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), filter 0.6s ease;
+}
+
+.lookism-char-card:hover .char-img-3d {
+  transform: translateZ(50px) scale(1.03);
+  filter: brightness(1.2) contrast(1.08) saturate(1.1);
+}
+
+/* Glowing border pulse for character cards */
+@keyframes border-pulse {
+  0%, 100% { border-color: rgba(124, 58, 237, 0.3); }
+  50% { border-color: rgba(124, 58, 237, 0.7); }
+}
+
+/* 3D float effect for the entire card on hover */
+@keyframes card-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Card float animation removed — handled by JS mouse tracking */
+
+/* Enhanced anime card with deeper 3D hover */
+.anime-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 50px rgba(124, 58, 237, 0.5), 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 100px rgba(124, 58, 237, 0.2);
+  border-color: rgba(124, 58, 237, 0.7);
+}
+
+/* Glowing text for headings */
+@keyframes text-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.6)); }
+}
+
+@keyframes text-glow-fire {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.6)); }
+}
+
+.text-gradient-anime {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-glow 3s ease-in-out infinite;
+}
+
+.text-gradient-fire {
+  background: linear-gradient(135deg, #f97316, #ef4444, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-glow-fire 3s ease-in-out infinite;
+}
+
+/* Enhanced level badge with pulse glow */
+.level-badge {
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+  animation: level-pulse 2s ease-in-out infinite;
+}
+
+@keyframes level-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(124, 58, 237, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.8), 0 0 40px rgba(124, 58, 237, 0.3); }
+}
+
+/* Enhanced grimoire card with 3D flip hint */
+.grimoire-card {
+  position: relative;
+  perspective: 800px;
+}
+
+.grimoire-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4, #7c3aed);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.grimoire-card:hover::before {
+  opacity: 1;
+  animation: grimoire-border-rotate 3s linear infinite;
+}
+
+@keyframes grimoire-border-rotate {
+  0% { background: linear-gradient(0deg, #7c3aed, #06b6d4, #7c3aed); }
+  25% { background: linear-gradient(90deg, #7c3aed, #06b6d4, #7c3aed); }
+  50% { background: linear-gradient(180deg, #7c3aed, #06b6d4, #7c3aed); }
+  75% { background: linear-gradient(270deg, #7c3aed, #06b6d4, #7c3aed); }
+  100% { background: linear-gradient(360deg, #7c3aed, #06b6d4, #7c3aed); }
+}
+
+/* Crew banner enhanced 3D parallax with hover glow */
+.crew-banner-3d {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.crew-banner-3d:hover .crew-banner-3d-inner {
+  transform: rotateX(4deg) rotateY(-3deg) scale(1.03);
+  box-shadow: 0 0 100px rgba(124, 58, 237, 0.5), 0 25px 80px rgba(0, 0, 0, 0.6);
+}
+
+.crew-banner-3d-inner {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Impact crack overlay enhanced */
+.lookism-crack-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  background: 
+    linear-gradient(47deg, transparent 47%, rgba(255,255,255,0.2) 48.5%, rgba(255,255,255,0.2) 51.5%, transparent 53%),
+    linear-gradient(127deg, transparent 47%, rgba(255,255,255,0.15) 48.5%, rgba(255,255,255,0.15) 51.5%, transparent 53%),
+    linear-gradient(87deg, transparent 47%, rgba(255,255,255,0.1) 48.5%, rgba(255,255,255,0.1) 51.5%, transparent 53%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  z-index: 5;
+}
+
+.lookism-char-card:hover .lookism-crack-overlay {
+  opacity: 1;
+}
+
+/* Enhanced energy burst with color */
+@keyframes energy-burst {
+  0% { transform: scale(0.3); opacity: 0.9; border-width: 3px; }
+  50% { transform: scale(1.5); opacity: 0.5; border-width: 1px; }
+  100% { transform: scale(3); opacity: 0; border-width: 0px; }
+}
+
+.energy-burst-ring {
+  animation: energy-burst 0.8s ease-out forwards;
+}
+
+/* Image hover brightness boost for project/section cards */
+.anime-card:hover img {
+  filter: brightness(1.15) saturate(1.1);
+}
+
+/* Project card image zoom on hover with 3D depth */
+.anime-card .relative.overflow-hidden img {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), filter 0.5s ease;
+}
+
+.anime-card:hover .relative.overflow-hidden img {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+/* Smooth section transitions */
+section {
+  position: relative;
+}
+
+/* Subtle ambient glow behind sections */
+section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  contain: layout style;
+}
+
+/* ─── ENHANCED 3D EFFECTS ─────────────────────────────── */
+
+/* Interactive 3D tilt glow that follows cursor */
+.lookism-char-card .card-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.08) 0%, transparent 60%);
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lookism-char-card:hover .card-face::before {
+  opacity: 1;
+}
+
+/* 3D floating animation for cards */
+@keyframes card-float-3d {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  25% { transform: translateY(-4px) rotateX(1deg); }
+  50% { transform: translateY(-8px) rotateX(0deg); }
+  75% { transform: translateY(-4px) rotateX(-1deg); }
+}
+
+/* Neon border glow animation */
+@keyframes neon-border {
+  0%, 100% { border-color: rgba(124, 58, 237, 0.4); box-shadow: 0 0 5px rgba(124, 58, 237, 0.2); }
+  50% { border-color: rgba(139, 92, 246, 0.8); box-shadow: 0 0 20px rgba(124, 58, 237, 0.4), 0 0 40px rgba(124, 58, 237, 0.2); }
+}
+
+/* Project card enhanced 3D hover */
+.grimoire-card:hover .anime-card {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 50px rgba(124, 58, 237, 0.3), 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.grimoire-card .anime-card {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+}
+
+/* Image loading skeleton - only for images without src */
+img:not([src]) {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.05) 25%, rgba(124, 58, 237, 0.1) 50%, rgba(124, 58, 237, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: image-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes image-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Safe image fallback - ensures failed images still look good */
+img {
+  background-color: #1a0533;
+  min-height: 1px;
+}
+
+/* Background image containers need fallback color */
+[style*="background-image"] {
+  background-color: #0a0520;
+}

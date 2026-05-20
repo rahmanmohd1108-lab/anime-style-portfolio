@@ -1,0 +1,8 @@
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.15.208:3000
+- Environments: .env
+
+✓ Starting...
+✓ Ready in 625ms
+ GET / 200 in 1450ms (compile: 1238ms, render: 211ms)
